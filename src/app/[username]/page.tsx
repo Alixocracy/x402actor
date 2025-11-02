@@ -4,13 +4,13 @@ import { notFound } from 'next/navigation';
 import QRCode from 'qrcode';
 
 interface ProfilePageProps {
-  params: {
+  params: Promise<{
     username: string;
-  };
+  }>;
 }
 
 export default async function ProfilePage({ params }: ProfilePageProps) {
-  const { username } = params;
+  const { username } = await params;
   
   // Get profile data
   const profile = await ProfileService.getByUsername(username);

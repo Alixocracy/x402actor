@@ -35,6 +35,20 @@ export class ProfileService {
   }
 
   /**
+   * Get profiles by user ID (for dashboard)
+   */
+  static async getByUserId(userId: string): Promise<Profile[]> {
+    const { data, error } = await supabase
+      .from('profiles')
+      .select('*')
+      .eq('user_id', userId)
+      .order('created_at', { ascending: false });
+    
+    if (error) return [];
+    return data || [];
+  }
+
+  /**
    * Create a new profile (authenticated user)
    */
   static async create(profile: Omit<Profile, 'id' | 'created_at'>) {

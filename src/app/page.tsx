@@ -7,39 +7,58 @@ export default function Home() {
   const { user, loading } = useAuth();
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">
-      {/* Navigation */}
-      <nav className="flex justify-between items-center p-6">
-        <div className="text-2xl font-bold text-gray-900">
-          X402.Actor
+    <div className="min-h-screen relative overflow-hidden">
+      {/* Glassmorphism Background */}
+      <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
+        {/* Animated Background Orbs */}
+        <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
+        <div className="absolute top-0 -right-4 w-72 h-72 bg-yellow-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
+        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
+        <div className="absolute bottom-0 right-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-6000"></div>
+        
+        {/* Grid Pattern */}
+        <div className="absolute inset-0 opacity-10">
+          <div className="h-full w-full" style={{
+            backgroundImage: `radial-gradient(circle at 1px 1px, rgba(255,255,255,0.15) 1px, transparent 0)`,
+            backgroundSize: '50px 50px'
+          }}></div>
         </div>
-        <div className="space-x-4">
+      </div>
+
+      {/* Glass Navigation */}
+      <nav className="relative z-50 flex justify-between items-center p-6 backdrop-blur-md bg-white/5 border-b border-white/10">
+        <div className="text-2xl font-bold text-white">
+          <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+            X402.Actor
+          </span>
+        </div>
+        <div className="flex items-center space-x-6">
           <Link
             href="/sdk-demo"
-            className="text-gray-700 hover:text-gray-900 px-4 py-2 transition-colors"
+            className="text-white/80 hover:text-white px-4 py-2 transition-all duration-300 hover:bg-white/10 rounded-lg backdrop-blur-sm"
           >
             SDK Demo
           </Link>
           {loading ? (
-            <div className="animate-pulse bg-gray-200 h-8 w-20 rounded"></div>
+            <div className="animate-pulse bg-white/20 h-8 w-20 rounded-lg backdrop-blur-sm"></div>
           ) : user ? (
             <Link
               href="/dashboard"
-              className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+              className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-2.5 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 backdrop-blur-sm border border-white/20"
             >
               Dashboard
             </Link>
           ) : (
-            <div className="space-x-2">
+            <div className="flex items-center space-x-3">
               <Link
                 href="/auth/login"
-                className="text-gray-700 hover:text-gray-900 px-4 py-2 transition-colors"
+                className="text-white/80 hover:text-white px-4 py-2 transition-all duration-300 hover:bg-white/10 rounded-lg"
               >
                 Sign In
               </Link>
               <Link
                 href="/auth/login"
-                className="bg-blue-600 text-white px-4 py-2 rounded-md hover:bg-blue-700 transition-colors"
+                className="bg-gradient-to-r from-blue-500 to-purple-600 text-white px-6 py-2.5 rounded-lg hover:from-blue-600 hover:to-purple-700 transition-all duration-300 backdrop-blur-sm border border-white/20"
               >
                 Get Started
               </Link>
@@ -49,264 +68,159 @@ export default function Home() {
       </nav>
 
       {/* Hero Section */}
-      <main className="max-w-6xl mx-auto px-6 py-20">
-        <div className="text-center mb-16">
-          <h1 className="text-6xl font-bold text-gray-900 mb-6">
-            The Future of{" "}
-            <span className="text-blue-600">Content Monetization</span>{" "}
-            is Here
-          </h1>
-          
-          <p className="text-xl text-gray-600 mb-8 max-w-3xl mx-auto">
-            X402.Actor brings the HTTP 402 Payment Required standard to life. Create payable profile pages, 
-            monetize your content with micropayments, and build the future of web commerce with Solana/USDC.
-          </p>
-
-          <div className="space-y-4 mb-12">
-            <div className="bg-gray-900 text-green-400 p-4 rounded-md font-mono text-left max-w-md mx-auto">
-              <div className="text-gray-400"># First request</div>
-              <div>GET https://x402.actor/alice</div>
-              <div className="text-red-400">❌ 402 Payment Required</div>
-              <div className="mt-2 text-gray-400"># After payment</div>
-              <div>GET https://x402.actor/alice</div>
-              <div className="text-green-400">✅ 200 OK</div>
+      <main className="relative z-40 flex flex-col items-center justify-center min-h-screen px-6 text-center">
+        {/* Hero Glass Container */}
+        <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-12 max-w-4xl mx-auto shadow-2xl">
+          <div className="mb-8">
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-white/20 mb-6">
+              <span className="text-sm font-medium text-white/90">🚀 The Future of Web Payments</span>
             </div>
+            
+            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+              <span className="text-white">Monetize</span>{" "}
+              <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                Any Web Page
+              </span>{" "}
+              <span className="text-white">Instantly</span>
+            </h1>
+            
+            <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-3xl mx-auto leading-relaxed">
+              Transform your content into revenue streams with <span className="text-blue-400 font-semibold">HTTP 402</span> payments.
+              <br />Built on Solana for lightning-fast micropayments under $0.01.
+            </p>
           </div>
 
-          <div className="space-x-4">
-            <Link
-              href="/auth/login"
-              className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-            >
-              Create Your Profile
-            </Link>
-            
-            <Link
-              href="/sdk-demo"
-              className="inline-flex items-center px-6 py-3 border border-gray-300 text-base font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500"
-            >
-              Try Demo
-            </Link>
-          </div>
-        </div>
-
-        {/* Value Propositions */}
-        <div className="mb-20">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            Why X402.Actor?
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center p-6 bg-white rounded-lg shadow-md">
-              <div className="text-4xl mb-4">💰</div>
-              <h3 className="text-xl font-semibold mb-3">Instant Monetization</h3>
-              <p className="text-gray-600">
-                Turn any web page into a revenue stream. Set your price in USDC and start earning immediately 
-                with every page view.
-              </p>
-            </div>
-            
-            <div className="text-center p-6 bg-white rounded-lg shadow-md">
-              <div className="text-4xl mb-4">⚡</div>
-              <h3 className="text-xl font-semibold mb-3">Lightning Fast</h3>
-              <p className="text-gray-600">
-                Built on Solana for sub-second payments with fees under $0.01. No waiting, no friction, 
-                just instant access to paid content.
-              </p>
-            </div>
-            
-            <div className="text-center p-6 bg-white rounded-lg shadow-md">
-              <div className="text-4xl mb-4">🌐</div>
-              <h3 className="text-xl font-semibold mb-3">Web Standard</h3>
-              <p className="text-gray-600">
-                Uses the official HTTP 402 Payment Required standard. Compatible with any browser, 
-                framework, or platform.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        {/* Use Cases */}
-        <div className="mb-20">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            Perfect For
-          </h2>
-          <div className="grid md:grid-cols-2 gap-8">
-            <div className="bg-gradient-to-br from-blue-50 to-indigo-100 p-8 rounded-lg">
-              <h3 className="text-xl font-semibold mb-4 text-gray-900">Content Creators</h3>
-              <ul className="space-y-2 text-gray-700">
-                <li>• Premium articles and tutorials</li>
-                <li>• Exclusive photos and artwork</li>
-                <li>• Private newsletters and updates</li>
-                <li>• Behind-the-scenes content</li>
-              </ul>
-            </div>
-            
-            <div className="bg-gradient-to-br from-green-50 to-emerald-100 p-8 rounded-lg">
-              <h3 className="text-xl font-semibold mb-4 text-gray-900">Developers & APIs</h3>
-              <ul className="space-y-2 text-gray-700">
-                <li>• API endpoints with usage-based pricing</li>
-                <li>• Premium documentation access</li>
-                <li>• Code repositories and tools</li>
-                <li>• Development services and consulting</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-
-        {/* Features */}
-        <div className="mb-20">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            Powerful Features
-          </h2>
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="text-center p-4">
-              <div className="text-3xl mb-3">🔧</div>
-              <h4 className="font-semibold mb-2">Easy Setup</h4>
-              <p className="text-sm text-gray-600">Create your profile in under 5 minutes</p>
-            </div>
-            
-            <div className="text-center p-4">
-              <div className="text-3xl mb-3">📊</div>
-              <h4 className="font-semibold mb-2">Analytics</h4>
-              <p className="text-sm text-gray-600">Track payments and visitor metrics</p>
-            </div>
-            
-            <div className="text-center p-4">
-              <div className="text-3xl mb-3">🛠️</div>
-              <h4 className="font-semibold mb-2">Developer SDK</h4>
-              <p className="text-sm text-gray-600">TypeScript SDK for easy integration</p>
-            </div>
-            
-            <div className="text-center p-4">
-              <div className="text-3xl mb-3">🔒</div>
-              <h4 className="font-semibold mb-2">Secure</h4>
-              <p className="text-sm text-gray-600">Cryptographic payment verification</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Pricing */}
-        <div className="mb-20">
-          <h2 className="text-3xl font-bold text-center text-gray-900 mb-12">
-            Simple, Transparent Pricing
-          </h2>
-          <div className="grid md:grid-cols-3 gap-8 max-w-4xl mx-auto">
-            <div className="bg-white p-8 rounded-lg shadow-md border-2 border-gray-200">
-              <h3 className="text-xl font-semibold mb-4">Starter</h3>
-              <div className="text-3xl font-bold mb-4">Free</div>
-              <ul className="space-y-3 mb-6">
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  One payable profile
-                </li>
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  Basic analytics
-                </li>
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  X402 payments
-                </li>
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  Community support
-                </li>
-              </ul>
-              <Link
-                href="/auth/login"
-                className="w-full block text-center px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors"
-              >
-                Get Started
-              </Link>
-            </div>
-
-            <div className="bg-white p-8 rounded-lg shadow-md border-2 border-blue-500 relative">
-              <div className="absolute -top-3 left-1/2 transform -translate-x-1/2 bg-blue-500 text-white px-4 py-1 rounded-full text-sm">
-                Most Popular
+          {/* Code Demo Glass Card */}
+          <div className="backdrop-blur-lg bg-black/40 border border-white/10 rounded-2xl p-6 mb-12 max-w-lg mx-auto">
+            <div className="text-left font-mono text-sm space-y-2">
+              <div className="text-gray-400"># Request protected content</div>
+              <div className="text-blue-300">GET https://x402.actor/alice</div>
+              <div className="text-red-400 flex items-center">
+                <span className="mr-2">❌</span>
+                <span>402 Payment Required</span>
               </div>
-              <h3 className="text-xl font-semibold mb-4">Pro</h3>
-              <div className="text-3xl font-bold mb-4">$10<span className="text-lg text-gray-600">/mo</span></div>
-              <ul className="space-y-3 mb-6">
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  Unlimited profiles
-                </li>
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  Advanced analytics
-                </li>
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  Custom domains
-                </li>
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  Priority support
-                </li>
-              </ul>
-              <Link
-                href="/auth/login"
-                className="w-full block text-center px-4 py-2 bg-blue-600 text-white rounded-md hover:bg-blue-700 transition-colors"
-              >
-                Upgrade to Pro
-              </Link>
+              <div className="mt-3 text-gray-400"># After micropayment</div>
+              <div className="text-blue-300">GET https://x402.actor/alice</div>
+              <div className="text-green-400 flex items-center">
+                <span className="mr-2">✅</span>
+                <span>200 OK - Content unlocked!</span>
+              </div>
             </div>
+          </div>
 
-            <div className="bg-white p-8 rounded-lg shadow-md border-2 border-gray-200">
-              <h3 className="text-xl font-semibold mb-4">Enterprise</h3>
-              <div className="text-3xl font-bold mb-4">Custom</div>
-              <ul className="space-y-3 mb-6">
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  White-label solution
-                </li>
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  API integrations
-                </li>
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  Dedicated support
-                </li>
-                <li className="flex items-center">
-                  <span className="text-green-500 mr-2">✓</span>
-                  Custom features
-                </li>
-              </ul>
-              <Link
-                href="/contact"
-                className="w-full block text-center px-4 py-2 bg-gray-600 text-white rounded-md hover:bg-gray-700 transition-colors"
-              >
-                Contact Sales
-              </Link>
-            </div>
+          {/* CTA Buttons */}
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+            <Link
+              href="/auth/login"
+              className="group relative inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-2xl border border-white/20"
+            >
+              <span className="mr-2">🚀</span>
+              Create Your Profile
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-400 to-purple-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+            </Link>
+            
+            <Link
+              href="/sdk-demo"
+              className="group inline-flex items-center px-8 py-4 backdrop-blur-md bg-white/10 text-white font-semibold rounded-xl border border-white/30 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
+            >
+              <span className="mr-2">⚡</span>
+              Try Live Demo
+            </Link>
           </div>
         </div>
 
-        {/* Call to Action */}
-        <div className="text-center bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-16 px-8 rounded-lg">
-          <h2 className="text-3xl font-bold mb-4">
-            Ready to Monetize Your Content?
-          </h2>
-          <p className="text-xl mb-8 opacity-90">
-            Join the future of web payments. Create your X402 profile in minutes.
-          </p>
-          <div className="space-x-4">
-            <Link
-              href="/auth/login"
-              className="inline-flex items-center px-8 py-4 border-2 border-white text-lg font-medium rounded-md text-blue-600 bg-white hover:bg-gray-100 transition-colors"
-            >
-              Start Building
-            </Link>
-            <Link
-              href="/sdk-demo"
-              className="inline-flex items-center px-8 py-4 border-2 border-white text-lg font-medium rounded-md text-white hover:bg-white hover:text-blue-600 transition-colors"
-            >
-              View Demo
-            </Link>
+        {/* Floating Stats */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 max-w-4xl mx-auto">
+          <div className="backdrop-blur-lg bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
+            <div className="text-3xl font-bold text-white mb-2">$0.01</div>
+            <div className="text-white/70">Average Fee</div>
+          </div>
+          <div className="backdrop-blur-lg bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
+            <div className="text-3xl font-bold text-white mb-2">&lt;1s</div>
+            <div className="text-white/70">Payment Time</div>
+          </div>
+          <div className="backdrop-blur-lg bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
+            <div className="text-3xl font-bold text-white mb-2">100%</div>
+            <div className="text-white/70">Your Revenue</div>
           </div>
         </div>
       </main>
+
+      {/* Features Section */}
+      <section className="relative z-40 py-20 px-6">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
+              Why Choose <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">X402.Actor</span>?
+            </h2>
+            <p className="text-xl text-white/70 max-w-3xl mx-auto">
+              The most advanced platform for web-based micropayments and content monetization.
+            </p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 group">
+              <div className="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">💰</div>
+              <h3 className="text-2xl font-semibold text-white mb-4">Instant Revenue</h3>
+              <p className="text-white/70 leading-relaxed">
+                Turn any web page into a revenue stream. Set your price in USDC and start earning immediately with every verified payment.
+              </p>
+            </div>
+            
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 group">
+              <div className="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">⚡</div>
+              <h3 className="text-2xl font-semibold text-white mb-4">Lightning Speed</h3>
+              <p className="text-white/70 leading-relaxed">
+                Built on Solana for sub-second payments with fees under $0.01. No waiting, no friction, just instant content access.
+              </p>
+            </div>
+            
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 group">
+              <div className="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">🌐</div>
+              <h3 className="text-2xl font-semibold text-white mb-4">Web Standard</h3>
+              <p className="text-white/70 leading-relaxed">
+                Uses the official HTTP 402 Payment Required standard. Compatible with any browser, framework, or platform.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="relative z-40 py-12 px-6 border-t border-white/10">
+        <div className="max-w-6xl mx-auto text-center">
+          <div className="text-2xl font-bold mb-4">
+            <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
+              X402.Actor
+            </span>
+          </div>
+          <p className="text-white/60 mb-6">Powering the future of web payments</p>
+          <div className="flex justify-center space-x-8">
+            <Link href="/docs" className="text-white/70 hover:text-white transition-colors">
+              Documentation
+            </Link>
+            <Link href="/sdk-demo" className="text-white/70 hover:text-white transition-colors">
+              SDK Demo
+            </Link>
+            <Link href="https://x402.org" target="_blank" className="text-white/70 hover:text-white transition-colors">
+              X402 Standard
+            </Link>
+          </div>
+        </div>
+      </footer>
+
+      <style jsx>{`
+        @keyframes blob {
+          0% { transform: translate(0px, 0px) scale(1); }
+          33% { transform: translate(30px, -50px) scale(1.1); }
+          66% { transform: translate(-20px, 20px) scale(0.9); }
+          100% { transform: translate(0px, 0px) scale(1); }
+        }
+        .animate-blob { animation: blob 7s infinite; }
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+        .animation-delay-6000 { animation-delay: 6s; }
+      `}</style>
     </div>
   );
 }

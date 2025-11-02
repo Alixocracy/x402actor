@@ -32,6 +32,13 @@ export class X402Client {
   }
 
   /**
+   * Get the client configuration (read-only)
+   */
+  get clientConfig(): Readonly<Required<X402ClientConfig>> {
+    return this.config;
+  }
+
+  /**
    * Event handling methods
    */
   on<T extends X402EventName>(event: T, handler: X402EventHandler<T>): void {
@@ -78,8 +85,20 @@ export class X402Client {
     
     try {
       const response = await this.httpGet<X402WellKnownResponse>(url);
+      
+      if (response.status === 404) {
+        throw new Error(`Profile '${username}' not found or does not have payment configured`);
+      }
+      
+      if (response.status !== 200) {
+        throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+      }
+      
       return response.data;
     } catch (error) {
+      if (error instanceof Error) {
+        throw error;
+      }
       throw new Error(`Failed to discover payment requirements for ${username}: ${error}`);
     }
   }

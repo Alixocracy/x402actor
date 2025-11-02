@@ -39,6 +39,45 @@ export class ClientProfileService {
     const data = await response.json();
     return data.available;
   }
+
+  /**
+   * Get profiles for current user
+   */
+  static async getUserProfiles() {
+    const response = await fetch('/api/profiles');
+    const data = await response.json();
+    
+    if (!response.ok) {
+      return { data: [], error: { message: data.error } };
+    }
+    
+    return { data, error: null };
+  }
+
+  /**
+   * Update a profile
+   */
+  static async update(id: string, updates: {
+    username?: string;
+    display_name?: string;
+    avatar_url?: string;
+  }) {
+    const response = await fetch(`/api/profiles/${id}`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(updates)
+    });
+    
+    const data = await response.json();
+    
+    if (!response.ok) {
+      return { data: null, error: { message: data.error } };
+    }
+    
+    return { data, error: null };
+  }
 }
 
 export class ClientPaySettingsService {

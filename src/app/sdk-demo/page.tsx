@@ -22,7 +22,7 @@ export default function X402SDKDemo() {
   // Initialize client
   useEffect(() => {
     const x402Client = new X402Client({
-      baseUrl: 'http://localhost:3001'
+      baseUrl: window.location.origin // Use current domain
     });
 
     // Register Solana wallet
@@ -67,12 +67,23 @@ export default function X402SDKDemo() {
     
     setLoading(true);
     try {
-      addLog(`Discovering payment requirements for: ${username}`);
-      const requirements = await client.discoverPaymentRequirements(username);
-      setResult(requirements);
-      addLog('Discovery successful');
+      addLog(`Attempting discovery for username: ${username}`);
+      addLog(`Base URL: ${client.clientConfig.baseUrl}`);
+      
+      const result = await client.discoverPaymentRequirements(username);
+      setResult(result);
+      addLog(`Discovery successful: Found payment requirements`);
+      addLog(`Payment methods: ${result.paymentMethods?.map(p => p.method).join(', ') || 'None'}`);
     } catch (error) {
-      addLog(`Discovery error: ${error}`);
+      const errorMsg = error instanceof Error ? error.message : String(error);
+      addLog(`Discovery failed: ${errorMsg}`);
+      
+      // Provide helpful suggestions
+      if (errorMsg.includes('not found') || errorMsg.includes('404')) {
+        addLog('Suggestion: Create a profile with this username first in the dashboard.');
+      } else if (errorMsg.includes('Load failed') || errorMsg.includes('CORS')) {
+        addLog('Suggestion: Check CORS configuration and ensure the server is running.');
+      }
     } finally {
       setLoading(false);
     }

@@ -4,12 +4,10 @@ import { useState } from 'react';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { ClientProfileService, ClientPaySettingsService } from '@/lib/database-client';
 import { useRouter } from 'next/navigation';
-import { useToast } from '@/components/ui/ToastProvider';
 
 export default function ProfileCreationForm() {
   const { user } = useAuth();
   const router = useRouter();
-  const { addToast } = useToast();
   
   const [formData, setFormData] = useState({
     username: '',
@@ -29,13 +27,7 @@ export default function ProfileCreationForm() {
     e.preventDefault();
     
     if (!user) {
-      const errorMessage = 'You must be logged in to create a profile';
-      setError(errorMessage);
-      addToast({
-        type: 'error',
-        title: 'Authentication Required',
-        message: errorMessage
-      });
+      setError('You must be logged in to create a profile');
       return;
     }
 
@@ -47,13 +39,7 @@ export default function ProfileCreationForm() {
       const isAvailable = await ClientProfileService.isUsernameAvailable(formData.username);
       
       if (!isAvailable) {
-        const errorMessage = 'Username is already taken';
-        setError(errorMessage);
-        addToast({
-          type: 'error',
-          title: 'Username Unavailable',
-          message: `The username "${formData.username}" is already taken. Please choose another.`
-        });
+        setError('Username is already taken');
         setLoading(false);
         return;
       }
@@ -67,13 +53,7 @@ export default function ProfileCreationForm() {
       });
 
       if (profileError || !profile) {
-        const errorMessage = profileError?.message || 'Failed to create profile';
-        setError(errorMessage);
-        addToast({
-          type: 'error',
-          title: 'Profile Creation Failed',
-          message: errorMessage
-        });
+        setError(profileError?.message || 'Failed to create profile');
         setLoading(false);
         return;
       }
@@ -90,37 +70,20 @@ export default function ProfileCreationForm() {
       });
 
       if (payError) {
-        const errorMessage = payError.message || 'Failed to create payment settings';
-        setError(errorMessage);
-        addToast({
-          type: 'error',
-          title: 'Payment Settings Failed',
-          message: errorMessage
-        });
+        setError(payError.message || 'Failed to create payment settings');
         setLoading(false);
         return;
       }
 
       setSuccess(true);
-      addToast({
-        type: 'success',
-        title: 'Profile Created Successfully!',
-        message: `Your profile is now live at /${formData.username}`
-      });
       
-      // Redirect to profile after 2 seconds
+      // Redirect to dashboard after 3 seconds
       setTimeout(() => {
-        router.push(`/${formData.username}`);
-      }, 2000);
+        router.push('/dashboard');
+      }, 3000);
 
     } catch (err) {
-      const errorMessage = 'An unexpected error occurred';
-      setError(errorMessage);
-      addToast({
-        type: 'error',
-        title: 'Unexpected Error',
-        message: errorMessage
-      });
+      setError('An unexpected error occurred');
       console.error('Profile creation error:', err);
     } finally {
       setLoading(false);
@@ -142,12 +105,32 @@ export default function ProfileCreationForm() {
         <p className="text-gray-600 mb-4">
           Your profile is now available at:
         </p>
-        <p className="font-mono text-blue-600 text-lg mb-4">
-          https://x402.actor/{formData.username}
+        <p className="font-mono text-blue-600 text-lg mb-6">
+          /{formData.username}
         </p>
-        <p className="text-gray-500">
-          Redirecting you to your profile page...
-        </p>
+        
+        <div className="space-y-3">
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <a
+              href={`/${formData.username}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-blue-600 text-white px-6 py-2 rounded-md hover:bg-blue-700 transition-colors"
+            >
+              View Your Profile
+            </a>
+            <a
+              href="/dashboard"
+              className="bg-gray-600 text-white px-6 py-2 rounded-md hover:bg-gray-700 transition-colors"
+            >
+              Go to Dashboard
+            </a>
+          </div>
+          
+          <p className="text-gray-500 text-sm mt-4">
+            Automatically redirecting to dashboard in 3 seconds...
+          </p>
+        </div>
       </div>
     );
   }

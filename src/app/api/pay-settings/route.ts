@@ -4,6 +4,48 @@ import { supabaseAdmin } from '@/lib/supabase-server';
 /**
  * Pay settings management API
  */
+
+export async function GET(request: NextRequest) {
+  try {
+    const url = new URL(request.url);
+    const profileId = url.searchParams.get('profile_id');
+    
+    if (!profileId) {
+      return NextResponse.json(
+        { error: 'Missing profile_id parameter' },
+        { status: 400 }
+      );
+    }
+
+    // Get pay settings for the profile
+    const { data, error } = await supabaseAdmin
+      .from('pay_settings')
+      .select('*')
+      .eq('profile_id', profileId)
+      .single();
+    
+    if (error) {
+      if (error.code === 'PGRST116') {
+        // No pay settings found
+        return NextResponse.json(null);
+      }
+      return NextResponse.json(
+        { error: error.message },
+        { status: 400 }
+      );
+    }
+
+    return NextResponse.json(data);
+
+  } catch (error) {
+    console.error('Pay settings error:', error);
+    return NextResponse.json(
+      { error: 'Internal server error' },
+      { status: 500 }
+    );
+  }
+}
+
 export async function POST(request: NextRequest) {
   try {
     const paySettings = await request.json();
