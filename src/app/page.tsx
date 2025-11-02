@@ -14,6 +14,12 @@ export default function Home() {
           X402.Actor
         </div>
         <div className="space-x-4">
+          <Link
+            href="/sdk-demo"
+            className="text-gray-700 hover:text-gray-900 px-4 py-2 transition-colors"
+          >
+            SDK Demo
+          </Link>
           {loading ? (
             <div className="animate-pulse bg-gray-200 h-8 w-20 rounded"></div>
           ) : user ? (
