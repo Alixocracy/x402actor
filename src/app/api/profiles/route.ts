@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { ProfileService } from '@/lib/database';
+import { supabaseAdmin } from '@/lib/supabase-server';
 
 /**
  * Profile management API routes
@@ -7,27 +7,31 @@ import { ProfileService } from '@/lib/database';
 
 export async function POST(request: NextRequest) {
   try {
-    const profile = await request.json();
+    const profileData = await request.json();
     
     // Validate required fields
-    if (!profile.user_id || !profile.username) {
+    if (!profileData.user_id || !profileData.username) {
       return NextResponse.json(
         { error: 'Missing required fields: user_id, username' },
         { status: 400 }
       );
     }
 
-    // Create profile
-    const result = await ProfileService.create(profile);
+    // Create profile using admin client to bypass RLS
+    const { data, error } = await supabaseAdmin
+      .from('profiles')
+      .insert(profileData)
+      .select()
+      .single();
     
-    if (result.error) {
+    if (error) {
       return NextResponse.json(
-        { error: result.error.message },
+        { error: error.message },
         { status: 400 }
       );
     }
 
-    return NextResponse.json(result.data);
+    return NextResponse.json(data);
 
   } catch (error) {
     console.error('Profile creation error:', error);

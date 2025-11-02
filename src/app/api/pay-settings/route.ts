@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PaySettingsService } from '@/lib/database';
+import { supabaseAdmin } from '@/lib/supabase-server';
 
 /**
  * Pay settings management API
@@ -16,17 +16,21 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Create/update pay settings
-    const result = await PaySettingsService.upsert(paySettings);
+    // Create/update pay settings using admin client
+    const { data, error } = await supabaseAdmin
+      .from('pay_settings')
+      .upsert(paySettings)
+      .select()
+      .single();
     
-    if (result.error) {
+    if (error) {
       return NextResponse.json(
-        { error: result.error.message },
+        { error: error.message },
         { status: 400 }
       );
     }
 
-    return NextResponse.json(result.data);
+    return NextResponse.json(data);
 
   } catch (error) {
     console.error('Pay settings error:', error);
