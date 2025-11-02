@@ -11,11 +11,4 @@ if (!supabaseUrl || !supabaseAnonKey) {
 // Client for browser-side operations with RLS
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
-// Admin client for server-side operations that bypass RLS
-// This uses server-side environment variables
-export const supabaseAdmin = createClient(
-  process.env.SUPABASE_URL || supabaseUrl,
-  process.env.SUPABASE_SERVICE_ROLE_KEY!
-);
-
 export default supabase;

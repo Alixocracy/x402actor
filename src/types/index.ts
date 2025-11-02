@@ -50,6 +50,21 @@ export interface Payment {
   created_at: string;
 }
 
+// Combined Profile with Pay Settings (from RPC function)
+export interface ProfileWithPaySettings {
+  profile_id: string;
+  user_id: string;
+  username: string;
+  display_name?: string;
+  avatar_url?: string;
+  network: string;
+  currency: string;
+  pay_to: string;
+  amount: number;
+  description?: string;
+  is_variable: boolean;
+}
+
 // API Types
 export interface VerifyPaymentRequest {
   resource: string;

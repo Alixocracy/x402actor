@@ -1,5 +1,6 @@
-import { supabase, supabaseAdmin } from './supabase';
-import { Profile, PaySettings, Payment } from '@/types';
+import { supabase } from './supabase';
+import { supabaseAdmin } from './supabase-server';
+import { Profile, PaySettings, Payment, ProfileWithPaySettings } from '@/types';
 import { generateNonce } from './x402';
 
 /**
@@ -24,13 +25,13 @@ export class ProfileService {
   /**
    * Get profile with pay settings by username
    */
-  static async getWithPaySettings(username: string) {
+  static async getWithPaySettings(username: string): Promise<ProfileWithPaySettings | null> {
     const { data, error } = await supabase
       .rpc('get_profile_with_pay_settings', { username_param: username })
       .single();
     
     if (error) return null;
-    return data;
+    return data as ProfileWithPaySettings;
   }
 
   /**
