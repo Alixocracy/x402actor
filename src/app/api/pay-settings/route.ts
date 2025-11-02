@@ -58,6 +58,24 @@ export async function POST(request: NextRequest) {
       );
     }
 
+    // Validate network and currency values before database constraint
+    const validNetworks = ['solana', 'base'];
+    const validCurrencies = ['SOL', 'USDC', 'ETH'];
+    
+    if (!validNetworks.includes(paySettings.network)) {
+      return NextResponse.json(
+        { error: `Invalid network. Must be one of: ${validNetworks.join(', ')}` },
+        { status: 400 }
+      );
+    }
+    
+    if (!validCurrencies.includes(paySettings.currency)) {
+      return NextResponse.json(
+        { error: `Invalid currency. Must be one of: ${validCurrencies.join(', ')}` },
+        { status: 400 }
+      );
+    }
+
     // Create/update pay settings using admin client
     const { data, error } = await supabaseAdmin
       .from('pay_settings')

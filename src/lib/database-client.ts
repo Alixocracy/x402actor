@@ -88,6 +88,7 @@ export class ClientPaySettingsService {
   static async upsert(paySettings: {
     profile_id: string;
     network: string;
+    testnet?: boolean;
     currency: string;
     pay_to: string;
     amount: number;

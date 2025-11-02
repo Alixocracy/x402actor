@@ -6,7 +6,7 @@ import { X402AcceptanceDetails } from '@/types/index';
 /**
  * Generate beautiful HTML page for 402 Payment Required
  */
-function generatePaymentRequiredHTML(paymentData: any): string {
+function generatePaymentRequiredHTML(paymentData: any, profile?: any): string {
   const { amount, currency, network, payTo, description, nonce } = paymentData.accepts[0];
   
   return `<!DOCTYPE html>
@@ -237,6 +237,86 @@ function generatePaymentRequiredHTML(paymentData: any): string {
       font-size: 1rem;
       line-height: 1.5;
       font-weight: 400;
+      margin-bottom: 1.5rem;
+    }
+    
+    .profile-section {
+      background: rgba(255, 255, 255, 0.04);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      padding: 1.5rem;
+      margin: 1.5rem 0;
+    }
+    
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    
+    .profile-avatar {
+      width: 48px;
+      height: 48px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: white;
+      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    }
+    
+    .profile-details {
+      flex: 1;
+      text-align: left;
+    }
+    
+    .profile-name {
+      color: rgba(255, 255, 255, 0.95);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    
+    .profile-username {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+      font-weight: 400;
+    }
+    
+    .wallet-info {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .wallet-label {
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.875rem;
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+    
+    .wallet-address {
+      color: rgba(255, 255, 255, 0.9);
+      font-family: 'SF Mono', 'Monaco', 'Inconsolata', 'Fira Code', monospace;
+      font-size: 0.8rem;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 0.75rem;
+      border-radius: 8px;
+      word-break: break-all;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      margin-bottom: 0.5rem;
+    }
+    
+    .wallet-hint {
+      color: rgba(255, 255, 255, 0.5);
+      font-size: 0.75rem;
+      text-align: center;
+      font-style: italic;
     }
     
     .pay-button {
@@ -374,12 +454,32 @@ function generatePaymentRequiredHTML(paymentData: any): string {
     <h1>Payment Required</h1>
     <p class="subtitle">This premium content is protected. Complete payment to unlock access and support the creator.</p>
     
+    ${profile ? `
+    <div class="profile-section">
+      <div class="profile-info">
+        <div class="profile-avatar">
+          ${profile.display_name || profile.username ? (profile.display_name || profile.username)[0].toUpperCase() : 'U'}
+        </div>
+        <div class="profile-details">
+          <div class="profile-name">${profile.display_name || profile.username}</div>
+          <div class="profile-username">@${profile.username}</div>
+        </div>
+      </div>
+    </div>
+    ` : ''}
+    
     <div class="payment-card">
       <div class="amount-display">${amount} ${currency}</div>
       <div class="network-badge">
         ${network.charAt(0).toUpperCase() + network.slice(1)} Network
       </div>
       <div class="description-text">${description}</div>
+      
+      <div class="wallet-info">
+        <div class="wallet-label">Payment Address:</div>
+        <div class="wallet-address">${payTo}</div>
+        <div class="wallet-hint">Funds will be sent directly to the creator</div>
+      </div>
     </div>
     
     <button class="pay-button" onclick="window.location.href='/sdk-demo?username=${paymentData.accepts[0].resource.split('/').pop()}&nonce=${nonce}'">
@@ -574,7 +674,7 @@ export async function middleware(request: NextRequest) {
     if (acceptsHtml) {
       // Return beautiful HTML 402 page for browsers
       const acceptance = x402Response.accepts[0];
-      const htmlContent = generatePaymentRequiredHTML(x402Response);
+      const htmlContent = generatePaymentRequiredHTML(x402Response, profileTyped);
       
       return new NextResponse(htmlContent, {
         status: 402,

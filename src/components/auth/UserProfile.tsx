@@ -20,11 +20,11 @@ export function UserProfile({ showDetails = true }: UserProfileProps) {
   };
 
   return (
-    <div className="flex items-center space-x-3">
+    <div className="flex items-center space-x-4">
       {showDetails && (
         <div className="text-sm">
-          <div className="font-medium text-gray-900">{user.email}</div>
-          <div className="text-gray-500">
+          <div className="font-medium text-white">{user.email}</div>
+          <div className="text-white/70">
             {user.user_metadata?.display_name || 'User'}
           </div>
         </div>
@@ -33,7 +33,7 @@ export function UserProfile({ showDetails = true }: UserProfileProps) {
       <button
         onClick={handleSignOut}
         disabled={loading}
-        className="text-sm bg-gray-100 hover:bg-gray-200 px-3 py-1 rounded-md transition-colors disabled:opacity-50"
+        className="text-sm backdrop-blur-md bg-white/10 hover:bg-white/20 text-white px-4 py-2 rounded-lg transition-all duration-300 disabled:opacity-50 border border-white/20"
       >
         {loading ? 'Signing out...' : 'Sign Out'}
       </button>
@@ -56,7 +56,7 @@ export function UserAvatar({ size = 'md' }: { size?: 'sm' | 'md' | 'lg' }) {
 
   return (
     <div 
-      className={`${sizeClasses[size]} bg-blue-600 text-white rounded-full flex items-center justify-center font-medium`}
+      className={`${sizeClasses[size]} bg-gradient-to-br from-blue-500 to-purple-600 text-white rounded-full flex items-center justify-center font-medium backdrop-blur-md border border-white/20`}
     >
       {initial}
     </div>

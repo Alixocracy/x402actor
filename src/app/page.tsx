@@ -8,13 +8,28 @@ export default function Home() {
 
   return (
     <div className="min-h-screen relative overflow-hidden">
-      {/* Glassmorphism Background */}
+      {/* Enhanced Glassmorphism Background with AI Motion */}
       <div className="absolute inset-0 bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900">
-        {/* Animated Background Orbs */}
+        {/* Animated Background Orbs representing AI transactions */}
         <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob"></div>
         <div className="absolute top-0 -right-4 w-72 h-72 bg-yellow-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-2000"></div>
         <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-4000"></div>
         <div className="absolute bottom-0 right-20 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl opacity-20 animate-blob animation-delay-6000"></div>
+        
+        {/* Floating AI Actors Animation */}
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-20 left-10 w-8 h-8 bg-green-400 rounded-full opacity-30 animate-float-ai"></div>
+          <div className="absolute top-40 right-20 w-6 h-6 bg-blue-400 rounded-full opacity-40 animate-float-ai animation-delay-1000"></div>
+          <div className="absolute bottom-40 left-1/4 w-10 h-10 bg-purple-400 rounded-full opacity-25 animate-float-ai animation-delay-3000"></div>
+          <div className="absolute top-60 right-1/3 w-7 h-7 bg-yellow-400 rounded-full opacity-35 animate-float-ai animation-delay-5000"></div>
+        </div>
+        
+        {/* Solana Transaction Lines */}
+        <div className="absolute inset-0 opacity-20">
+          <div className="absolute top-1/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-green-400 to-transparent animate-pulse-slow"></div>
+          <div className="absolute top-1/2 left-0 w-full h-px bg-gradient-to-r from-transparent via-blue-400 to-transparent animate-pulse-slow animation-delay-2000"></div>
+          <div className="absolute top-3/4 left-0 w-full h-px bg-gradient-to-r from-transparent via-purple-400 to-transparent animate-pulse-slow animation-delay-4000"></div>
+        </div>
         
         {/* Grid Pattern */}
         <div className="absolute inset-0 opacity-10">
@@ -70,116 +85,212 @@ export default function Home() {
       {/* Hero Section */}
       <main className="relative z-40 flex flex-col items-center justify-center min-h-screen px-6 text-center">
         {/* Hero Glass Container */}
-        <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-12 max-w-4xl mx-auto shadow-2xl">
+        <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-12 max-w-5xl mx-auto shadow-2xl">
           <div className="mb-8">
-            <div className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 border border-white/20 mb-6">
-              <span className="text-sm font-medium text-white/90">🚀 The Future of Web Payments</span>
+            <div className="inline-flex items-center px-4 py-2 rounded-full bg-gradient-to-r from-green-500/20 to-blue-500/20 border border-white/20 mb-6">
+              <span className="text-sm font-medium text-white/90">🤖 AI-Payable Web</span>
             </div>
             
-            <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
-              <span className="text-white">Monetize</span>{" "}
-              <span className="bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                Any Web Page
+            <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold mb-6 leading-tight">
+              <span className="bg-gradient-to-r from-green-400 via-blue-400 to-purple-400 bg-clip-text text-transparent">
+                Get Paid by AI.
               </span>{" "}
-              <span className="text-white">Instantly</span>
+              <span className="text-white">Anywhere on the Web.</span>
             </h1>
             
-            <p className="text-xl md:text-2xl text-white/80 mb-12 max-w-3xl mx-auto leading-relaxed">
-              Transform your content into revenue streams with <span className="text-blue-400 font-semibold">HTTP 402</span> payments.
-              <br />Built on Solana for lightning-fast micropayments under $0.01.
+            <p className="text-lg md:text-xl text-white/80 mb-12 max-w-4xl mx-auto leading-relaxed">
+              x402.actor turns your profile into an AI-payable wallet — so agents, bots, and digital assistants 
+              can tip, buy, or donate to you directly across social networks, blogs, and websites.
             </p>
           </div>
 
-          {/* Code Demo Glass Card */}
-          <div className="backdrop-blur-lg bg-black/40 border border-white/10 rounded-2xl p-6 mb-12 max-w-lg mx-auto">
-            <div className="text-left font-mono text-sm space-y-2">
-              <div className="text-gray-400"># Request protected content</div>
-              <div className="text-blue-300">GET https://x402.actor/alice</div>
-              <div className="text-red-400 flex items-center">
-                <span className="mr-2">❌</span>
-                <span>402 Payment Required</span>
-              </div>
-              <div className="mt-3 text-gray-400"># After micropayment</div>
-              <div className="text-blue-300">GET https://x402.actor/alice</div>
-              <div className="text-green-400 flex items-center">
-                <span className="mr-2">✅</span>
-                <span>200 OK - Content unlocked!</span>
-              </div>
-            </div>
-          </div>
-
           {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-12">
             <Link
               href="/auth/login"
-              className="group relative inline-flex items-center px-8 py-4 bg-gradient-to-r from-blue-500 to-purple-600 text-white font-semibold rounded-xl hover:from-blue-600 hover:to-purple-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-2xl border border-white/20"
+              className="group relative inline-flex items-center px-8 py-4 bg-gradient-to-r from-green-500 to-blue-600 text-white font-semibold rounded-xl hover:from-green-600 hover:to-blue-700 transition-all duration-300 transform hover:scale-105 shadow-lg hover:shadow-2xl border border-white/20"
             >
               <span className="mr-2">🚀</span>
-              Create Your Profile
-              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-blue-400 to-purple-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+              Create Your Page →
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-green-400 to-blue-500 opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
             </Link>
             
             <Link
               href="/sdk-demo"
               className="group inline-flex items-center px-8 py-4 backdrop-blur-md bg-white/10 text-white font-semibold rounded-xl border border-white/30 hover:bg-white/20 transition-all duration-300 transform hover:scale-105"
             >
-              <span className="mr-2">⚡</span>
-              Try Live Demo
+              <span className="mr-2">👀</span>
+              See How It Works
             </Link>
           </div>
+
+          {/* AI Payment Demo */}
+          <div className="backdrop-blur-lg bg-black/40 border border-white/10 rounded-2xl p-6 max-w-2xl mx-auto">
+            <div className="text-left font-mono text-sm space-y-2">
+              <div className="text-gray-400 flex items-center">
+                <span className="mr-2">🤖</span>
+                # AI Agent discovers your profile
+              </div>
+              <div className="text-blue-300">GET x402.actor/username</div>
+              <div className="text-yellow-400 flex items-center">
+                <span className="mr-2">💰</span>
+                <span>X402: Payment Required - 0.1 SOL</span>
+              </div>
+              <div className="mt-3 text-gray-400 flex items-center">
+                <span className="mr-2">⚡</span>
+                # AI pays instantly via Solana
+              </div>
+              <div className="text-green-400 flex items-center">
+                <span className="mr-2">✅</span>
+                <span>Payment verified - Content accessed!</span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Floating Stats */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-16 max-w-4xl mx-auto">
-          <div className="backdrop-blur-lg bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
-            <div className="text-3xl font-bold text-white mb-2">$0.01</div>
-            <div className="text-white/70">Average Fee</div>
-          </div>
-          <div className="backdrop-blur-lg bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
-            <div className="text-3xl font-bold text-white mb-2">&lt;1s</div>
-            <div className="text-white/70">Payment Time</div>
-          </div>
-          <div className="backdrop-blur-lg bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
-            <div className="text-3xl font-bold text-white mb-2">100%</div>
-            <div className="text-white/70">Your Revenue</div>
-          </div>
-        </div>
       </main>
 
-      {/* Features Section */}
+      {/* Value Propositions Section */}
       <section className="relative z-40 py-20 px-6">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
+              🪙 Value Proposition
+            </h2>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            {/* Block 1 */}
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 group">
+              <div className="text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">🎯</div>
+              <h3 className="text-xl font-semibold text-white mb-4">The World's First AI-Friendly Tip Jar</h3>
+              <p className="text-white/70 leading-relaxed">
+                Your x402.actor/username page is a universal payment endpoint.
+                AI agents can discover it, understand it, and pay you through the X402 standard — the same protocol powering the new agentic web.
+              </p>
+            </div>
+            
+            {/* Block 2 */}
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 group">
+              <div className="text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">🌐</div>
+              <h3 className="text-xl font-semibold text-white mb-4">Works Everywhere</h3>
+              <p className="text-white/70 leading-relaxed">
+                Add your link to your Twitter bio, YouTube description, Substack footer, or any AI-generated content.
+                When an intelligent agent reads it, it knows exactly how to pay you — no logins, no middlemen, instant settlement on Solana.
+              </p>
+            </div>
+            
+            {/* Block 3 */}
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 group">
+              <div className="text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">🎨</div>
+              <h3 className="text-xl font-semibold text-white mb-4">Designed for Creators</h3>
+              <p className="text-white/70 leading-relaxed">
+                No crypto jargon, no complex setup.
+                Just connect your Solana wallet, set your amount, and share your link.
+                You can even get paid by the next generation of AI agents running on OpenAI, Anthropic, or n8n flows.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* How It Works Section */}
+      <section className="relative z-40 py-20 px-6 bg-black/20">
         <div className="max-w-6xl mx-auto">
           <div className="text-center mb-16">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">
-              Why Choose <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">X402.Actor</span>?
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+              ⚡ How It Works
             </h2>
-            <p className="text-xl text-white/70 max-w-3xl mx-auto">
-              The most advanced platform for web-based micropayments and content monetization.
+          </div>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 text-center">
+              <div className="text-3xl mb-4">1️⃣</div>
+              <h3 className="text-lg font-semibold text-white mb-3">Create your page</h3>
+              <p className="text-white/70 text-sm">Choose a username and link your Solana wallet.</p>
+            </div>
+            
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 text-center">
+              <div className="text-3xl mb-4">2️⃣</div>
+              <h3 className="text-lg font-semibold text-white mb-3">Set your price</h3>
+              <p className="text-white/70 text-sm">A tip, donation, or "buy me a coffee" amount.</p>
+            </div>
+            
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 text-center">
+              <div className="text-3xl mb-4">3️⃣</div>
+              <h3 className="text-lg font-semibold text-white mb-3">Share your link</h3>
+              <p className="text-white/70 text-sm">Add it anywhere on the web.</p>
+            </div>
+            
+            <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-6 text-center">
+              <div className="text-3xl mb-4">4️⃣</div>
+              <h3 className="text-lg font-semibold text-white mb-3">Get paid</h3>
+              <p className="text-white/70 text-sm">Automatically when AI agents or humans use your link.</p>
+            </div>
+          </div>
+
+          <div className="text-center mt-12">
+            <p className="text-white/80 italic">
+              (Every payment is verified through our PayAI facilitator and settled instantly on-chain.)
             </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Why It Matters Section */}
+      <section className="relative z-40 py-20 px-6">
+        <div className="max-w-4xl mx-auto text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-white mb-8">
+            🧠 Why It Matters
+          </h2>
+          <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-3xl p-12">
+            <p className="text-xl text-white/90 leading-relaxed mb-6">
+              The internet is changing fast.
+            </p>
+            <p className="text-lg text-white/80 leading-relaxed mb-6">
+              AI agents are reading, writing, and buying — but most creators still have no way to get paid by them.
+            </p>
+            <p className="text-lg text-white/80 leading-relaxed mb-6">
+              x402.actor fixes that. It's the missing link between human creativity and the agentic economy.
+            </p>
+            <p className="text-xl font-semibold bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+              When AI consumes your content, it should also pay for it.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Coming Soon Section */}
+      <section className="relative z-40 py-20 px-6 bg-black/20">
+        <div className="max-w-5xl mx-auto">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl md:text-4xl font-bold text-white mb-6">
+              🌟 Coming Soon
+            </h2>
           </div>
 
           <div className="grid md:grid-cols-3 gap-8">
             <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 group">
-              <div className="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">💰</div>
-              <h3 className="text-2xl font-semibold text-white mb-4">Instant Revenue</h3>
+              <div className="text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">🎨</div>
+              <h3 className="text-lg font-semibold text-white mb-4">Collectible NFTs</h3>
               <p className="text-white/70 leading-relaxed">
-                Turn any web page into a revenue stream. Set your price in USDC and start earning immediately with every verified payment.
+                Mint each payment as a collectible NFT — proof of every AI interaction.
               </p>
             </div>
             
             <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 group">
-              <div className="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">⚡</div>
-              <h3 className="text-2xl font-semibold text-white mb-4">Lightning Speed</h3>
+              <div className="text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">📊</div>
+              <h3 className="text-lg font-semibold text-white mb-4">Agentic Analytics</h3>
               <p className="text-white/70 leading-relaxed">
-                Built on Solana for sub-second payments with fees under $0.01. No waiting, no friction, just instant content access.
+                Track your agentic reach — see which bots or platforms are paying you.
               </p>
             </div>
             
             <div className="backdrop-blur-xl bg-white/10 border border-white/20 rounded-2xl p-8 hover:bg-white/15 transition-all duration-300 group">
-              <div className="text-5xl mb-6 group-hover:scale-110 transition-transform duration-300">🌐</div>
-              <h3 className="text-2xl font-semibold text-white mb-4">Web Standard</h3>
+              <div className="text-4xl mb-6 group-hover:scale-110 transition-transform duration-300">�</div>
+              <h3 className="text-lg font-semibold text-white mb-4">On-Chain Identity</h3>
               <p className="text-white/70 leading-relaxed">
-                Uses the official HTTP 402 Payment Required standard. Compatible with any browser, framework, or platform.
+                Build your on-chain reputation with your personal DID (did:web:x402.actor/username).
               </p>
             </div>
           </div>
@@ -190,11 +301,13 @@ export default function Home() {
       <footer className="relative z-40 py-12 px-6 border-t border-white/10">
         <div className="max-w-6xl mx-auto text-center">
           <div className="text-2xl font-bold mb-4">
-            <span className="bg-gradient-to-r from-blue-400 to-purple-400 bg-clip-text text-transparent">
-              X402.Actor
+            <span className="bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
+              x402.actor
             </span>
           </div>
-          <p className="text-white/60 mb-6">Powering the future of web payments</p>
+          <p className="text-lg font-medium text-white/80 mb-6">
+            🖋 Where AI Pays Humans.
+          </p>
           <div className="flex justify-center space-x-8">
             <Link href="/docs" className="text-white/70 hover:text-white transition-colors">
               Documentation
@@ -216,9 +329,28 @@ export default function Home() {
           66% { transform: translate(-20px, 20px) scale(0.9); }
           100% { transform: translate(0px, 0px) scale(1); }
         }
+        
+        @keyframes float-ai {
+          0% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+          25% { transform: translateY(-20px) translateX(10px) rotate(90deg); }
+          50% { transform: translateY(-10px) translateX(-15px) rotate(180deg); }
+          75% { transform: translateY(-25px) translateX(5px) rotate(270deg); }
+          100% { transform: translateY(0px) translateX(0px) rotate(360deg); }
+        }
+        
+        @keyframes pulse-slow {
+          0%, 100% { opacity: 0.2; }
+          50% { opacity: 0.6; }
+        }
+        
         .animate-blob { animation: blob 7s infinite; }
+        .animate-float-ai { animation: float-ai 8s infinite ease-in-out; }
+        .animate-pulse-slow { animation: pulse-slow 4s infinite; }
+        .animation-delay-1000 { animation-delay: 1s; }
         .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-3000 { animation-delay: 3s; }
         .animation-delay-4000 { animation-delay: 4s; }
+        .animation-delay-5000 { animation-delay: 5s; }
         .animation-delay-6000 { animation-delay: 6s; }
       `}</style>
     </div>
