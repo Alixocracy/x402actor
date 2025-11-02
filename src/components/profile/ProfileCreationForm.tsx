@@ -4,10 +4,12 @@ import { useState } from 'react';
 import { useAuth } from '@/components/auth/AuthProvider';
 import { ClientProfileService, ClientPaySettingsService } from '@/lib/database-client';
 import { useRouter } from 'next/navigation';
+import { useToast } from '@/components/ui/ToastProvider';
 
 export default function ProfileCreationForm() {
   const { user } = useAuth();
   const router = useRouter();
+  const { addToast } = useToast();
   
   const [formData, setFormData] = useState({
     username: '',
@@ -27,7 +29,13 @@ export default function ProfileCreationForm() {
     e.preventDefault();
     
     if (!user) {
-      setError('You must be logged in to create a profile');
+      const errorMessage = 'You must be logged in to create a profile';
+      setError(errorMessage);
+      addToast({
+        type: 'error',
+        title: 'Authentication Required',
+        message: errorMessage
+      });
       return;
     }
 
@@ -39,7 +47,13 @@ export default function ProfileCreationForm() {
       const isAvailable = await ClientProfileService.isUsernameAvailable(formData.username);
       
       if (!isAvailable) {
-        setError('Username is already taken');
+        const errorMessage = 'Username is already taken';
+        setError(errorMessage);
+        addToast({
+          type: 'error',
+          title: 'Username Unavailable',
+          message: `The username "${formData.username}" is already taken. Please choose another.`
+        });
         setLoading(false);
         return;
       }
@@ -53,7 +67,13 @@ export default function ProfileCreationForm() {
       });
 
       if (profileError || !profile) {
-        setError(profileError?.message || 'Failed to create profile');
+        const errorMessage = profileError?.message || 'Failed to create profile';
+        setError(errorMessage);
+        addToast({
+          type: 'error',
+          title: 'Profile Creation Failed',
+          message: errorMessage
+        });
         setLoading(false);
         return;
       }
@@ -70,12 +90,23 @@ export default function ProfileCreationForm() {
       });
 
       if (payError) {
-        setError(payError.message || 'Failed to create payment settings');
+        const errorMessage = payError.message || 'Failed to create payment settings';
+        setError(errorMessage);
+        addToast({
+          type: 'error',
+          title: 'Payment Settings Failed',
+          message: errorMessage
+        });
         setLoading(false);
         return;
       }
 
       setSuccess(true);
+      addToast({
+        type: 'success',
+        title: 'Profile Created Successfully!',
+        message: `Your profile is now live at /${formData.username}`
+      });
       
       // Redirect to profile after 2 seconds
       setTimeout(() => {
@@ -83,7 +114,13 @@ export default function ProfileCreationForm() {
       }, 2000);
 
     } catch (err) {
-      setError('An unexpected error occurred');
+      const errorMessage = 'An unexpected error occurred';
+      setError(errorMessage);
+      addToast({
+        type: 'error',
+        title: 'Unexpected Error',
+        message: errorMessage
+      });
       console.error('Profile creation error:', err);
     } finally {
       setLoading(false);
