@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import { useAuth } from '@/components/auth/AuthProvider';
-import { ProfileService, PaySettingsService } from '@/lib/database';
+import { ClientProfileService, ClientPaySettingsService } from '@/lib/database-client';
 import { useRouter } from 'next/navigation';
 
 export default function ProfileCreationForm() {
@@ -36,7 +36,7 @@ export default function ProfileCreationForm() {
 
     try {
       // Validate username availability
-      const isAvailable = await ProfileService.isUsernameAvailable(formData.username);
+      const isAvailable = await ClientProfileService.isUsernameAvailable(formData.username);
       
       if (!isAvailable) {
         setError('Username is already taken');
@@ -45,7 +45,7 @@ export default function ProfileCreationForm() {
       }
 
       // Create profile
-      const { data: profile, error: profileError } = await ProfileService.create({
+      const { data: profile, error: profileError } = await ClientProfileService.create({
         user_id: user.id,
         username: formData.username,
         display_name: formData.displayName || undefined,
@@ -59,7 +59,7 @@ export default function ProfileCreationForm() {
       }
 
       // Create pay settings
-      const { error: payError } = await PaySettingsService.upsert({
+      const { error: payError } = await ClientPaySettingsService.upsert({
         profile_id: profile.id,
         network: formData.network,
         currency: formData.currency,
