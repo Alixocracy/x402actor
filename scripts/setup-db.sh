@@ -11,10 +11,12 @@ BLUE='\033[0;34m'
 RED='\033[0;31m'
 NC='\033[0m' # No Color
 
-# Check if Supabase CLI is installed
-if ! command -v supabase &> /dev/null; then
-    echo -e "${RED}❌ Supabase CLI is not installed. Please install it first:${NC}"
-    echo "npm install -g supabase"
+# Check if psql is installed
+if ! command -v psql &> /dev/null; then
+    echo -e "${RED}❌ PostgreSQL client (psql) is not installed.${NC}"
+    echo "Please install PostgreSQL client:"
+    echo "macOS: brew install postgresql"
+    echo "Ubuntu: sudo apt install postgresql-client"
     exit 1
 fi
 
@@ -25,23 +27,29 @@ run_sql_file() {
     
     echo -e "${BLUE}📋 Running: $description${NC}"
     
-    if supabase db reset --db-url "$SUPABASE_DB_URL" < "$file"; then
+    if psql "$SUPABASE_DB_URL" -f "$file" > /dev/null 2>&1; then
         echo -e "${GREEN}✅ Success: $description${NC}"
     else
         echo -e "${RED}❌ Failed: $description${NC}"
-        exit 1
+        echo "Trying to run SQL file directly..."
+        psql "$SUPABASE_DB_URL" -f "$file"
+        return 1
     fi
 }
+
+# Load environment variables from .env.local if it exists
+if [[ -f ".env.local" ]]; then
+    export $(grep -v '^#' .env.local | xargs)
+    echo -e "${GREEN}🔧 Loaded environment from .env.local${NC}"
+fi
 
 # Check if environment variables are set
 if [[ -z "$SUPABASE_DB_URL" ]]; then
     echo -e "${RED}❌ SUPABASE_DB_URL environment variable is not set${NC}"
-    echo "Please set your Supabase database URL:"
-    echo "export SUPABASE_DB_URL='postgresql://postgres:[password]@[host]:5432/postgres'"
+    echo "Please set your Supabase database URL in .env.local:"
+    echo "SUPABASE_DB_URL='postgresql://postgres:[password]@[host]:5432/postgres'"
     exit 1
 fi
-
-echo -e "${GREEN}🔧 Environment configured${NC}"
 
 # Run migrations in order
 echo -e "${BLUE}📊 Running database migrations...${NC}"
@@ -58,7 +66,15 @@ for migration in "${MIGRATIONS[@]}"; do
     IFS=':' read -r file description <<< "$migration"
     
     if [[ -f "$file" ]]; then
-        run_sql_file "$file" "$description"
+        if ! run_sql_file "$file" "$description"; then
+            echo -e "${RED}❌ Migration failed: $description${NC}"
+            echo "You may need to run migrations manually or check for existing tables."
+            read -p "Continue with next migration? (y/n): " -n 1 -r
+            echo
+            if [[ ! $REPLY =~ ^[Yy]$ ]]; then
+                exit 1
+            fi
+        fi
     else
         echo -e "${RED}❌ Migration file not found: $file${NC}"
         exit 1

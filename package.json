@@ -8,13 +8,16 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "db:setup": "./scripts/setup-db.sh",
+    "db:setup": "node scripts/setup-db.js",
     "db:reset": "supabase db reset",
     "db:migrate": "supabase migration up"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.7.0",
     "@supabase/supabase-js": "^2.78.0",
+    "dotenv": "^17.2.3",
     "next": "16.0.1",
+    "pg": "^8.16.3",
     "qrcode": "^1.5.4",
     "react": "19.2.0",
     "react-dom": "19.2.0",
@@ -23,6 +26,7 @@
   "devDependencies": {
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",
+    "@types/pg": "^8.15.6",
     "@types/qrcode": "^1.5.6",
     "@types/react": "^19",
     "@types/react-dom": "^19",
